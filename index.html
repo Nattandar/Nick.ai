@@ -1,93 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nick.ai</title>
-  <style>
-    :root {
-      --bg: #07090d;
-      --text: #f3f6fb;
-      --muted: #9aa6b8;
-      --blue: #2563eb;
-      --blue-hover: #1d4ed8;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    }
-
-    .brand {
-      position: fixed;
-      top: 24px;
-      left: 28px;
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .page {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 120px 20px 64px;
-    }
-
-    .download-box {
-      max-width: 560px;
-      text-align: center;
-    }
-
-    .download-box h1 {
-      margin: 0 0 14px;
-      font-size: clamp(32px, 5vw, 44px);
-    }
-
-    .about {
-      margin: 0 0 28px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .buttons {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn-blue {
-      padding: 14px 24px;
-      border-radius: 12px;
-      background: var(--blue);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .btn-blue:hover { background: var(--blue-hover); }
-  </style>
-</head>
-<body>
-  <div class="brand">Nick.ai</div>
-
-  <main class="page">
-    <section class="download-box">
-      <h1>Download</h1>
-      <p class="about">
-        Nick.ai is an AI coding assistant for writing, debugging, and shipping apps faster.
+<main class="container">
+    <section class="hero" id="download">
+      <div class="badge">Release v1.0 • Windows &amp; Android</div>
+      <h1>AI coding assistant,<br />built to ship faster.</h1>
+      <p class="lead">
+        Nick.ai helps developers write, debug, refactor, and test code across
+        desktop and mobile workflows.
       </p>
       <div class="buttons">
         <a class="btn-blue" href="https://github.com/Nattandar/Nick.ai/releases/download/v1.0/NICK_AI.exe">For Windows</a>
         <a class="btn-blue" href="https://github.com/Nattandar/Nick.ai/releases/download/v1.0/Nick.AI.apk">For Android</a>
       </div>
     </section>
+
+    <section class="grid" id="features">
+      <article class="card">
+        <h3>Code Generation</h3>
+        <p>Draft functions, scripts, UI components, and boilerplate in seconds.</p>
+      </article>
+      <article class="card">
+        <h3>Debugging &amp; Fixes</h3>
+        <p>Spot syntax issues, trace errors, and get clean patches without noise.</p>
+      </article>
+      <article class="card">
+        <h3>Cross-Platform</h3>
+        <p>Keep your workflow moving with native builds for Windows and Android.</p>
+      </article>
+    </section>
   </main>
+
+  <footer>
+    <span>Nick.ai</span>
+    <span>Hosted on GitHub Pages</span>
+  </footer>
 </body>
 </html>
