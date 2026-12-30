@@ -1,0 +1,55 @@
+<script>
+        const WORKER_URL = "https://nick-ai.berbear2017.workers.dev";
+        const chatEl = document.getElementById("chat");
+        const formEl = document.getElementById("chat-form");
+        const promptEl = document.getElementById("prompt");
+        const clearBtn = document.getElementById("clear-btn");
+
+        const history = [];
+
+        function addMsg(role, text) {
+            const div = document.createElement("div");
+            div.className = msg ${role};
+            div.textContent = text;
+            chatEl.appendChild(div);
+            chatEl.scrollTop = chatEl.scrollHeight;
+            return div;
+        }
+
+        // Приветствие после объявления chatEl и addMsg
+        addMsg("assistant", "Привет, напиши что хочешь");
+
+        clearBtn.addEventListener("click", () => {
+            history.length = 0;
+            chatEl.innerHTML = "";
+            addMsg("assistant", "Привет, напиши что хочешь");
+        });
+
+        formEl.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const text = promptEl.value.trim();
+            if (!text) return;
+
+            promptEl.value = "";
+            addMsg("user", text);
+            history.push({ role: "user", content: text });
+
+            const pending = addMsg("assistant", "Думаю...");
+
+            try {
+                const res = await fetch(WORKER_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ messages: history })
+                });
+                const data = await res.json().catch(() => ({}));
+                const reply = data.reply  data.response  data.message || Статус ${res.status};
+                pending.textContent = reply;
+                history.push({ role: "assistant", content: reply });
+            } catch (err) {
+                pending.textContent = "Ошибка запроса к воркеру: " + err.message;
+            }
+        });
+    </script>
+</body>
+</html>
