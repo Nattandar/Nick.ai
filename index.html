@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,6 +8,9 @@
     :root {
       --bg: #07090d;
       --text: #f3f6fb;
+      --muted: #9aa6b8;
+      --panel: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.1);
       --blue: #2563eb;
       --blue-hover: #1d4ed8;
     }
@@ -28,6 +31,31 @@
       left: 28px;
       font-size: 20px;
       font-weight: 700;
+      z-index: 10;
+    }
+
+    .info-sidebar {
+      position: fixed;
+      top: 84px;
+      left: 28px;
+      width: 280px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .info-sidebar h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .info-sidebar p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
     }
 
     .page {
@@ -35,7 +63,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 120px 20px 64px;
+      padding: 120px 20px 64px 332px;
     }
 
     .download-box { text-align: center; }
@@ -62,17 +90,38 @@
     }
 
     .btn-blue:hover { background: var(--blue-hover); }
+
+    @media (max-width: 900px) {
+      .info-sidebar {
+        position: static;
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto 28px;
+      }
+
+      .page {
+        padding: 92px 20px 64px;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="brand">Nick.ai</div>
 
+  <aside class="info-sidebar">
+    <h2>About Nick.ai</h2>
+    <p>
+      Nick.ai is an AI coding assistant built to help developers write, debug,
+      refactor, and ship software faster across desktop and mobile workflows.
+    </p>
+  </aside>
+
   <main class="page">
     <section class="download-box">
       <h1>Download</h1>
       <div class="buttons">
-        <a class="btn-blue" href="./NICK.AI.exe" download>For Windows</a>
-        <a class="btn-blue" href="./NICK.AI.apk" download>For Android</a>
+        <a class="btn-blue" href="https://github.com/Nattandar/Nick.ai/releases/download/v1.0/NICK.AI.exe">For Windows</a>
+        <a class="btn-blue" href="https://github.com/Nattandar/Nick.ai/releases/download/v1.0/Nick.AI.apk">For Android</a>
       </div>
     </section>
   </main>
