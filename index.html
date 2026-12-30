@@ -1,4 +1,93 @@
-</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nick.ai</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #07090d !important;
+      color: #f3f6fb !important;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: #0b0f17 !important;
+      border-bottom: 1px solid #1f2937;
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { color: #fff !important; font-weight: 800; font-size: 20px; text-decoration: none; }
+    .nav a { color: #9aa6b8 !important; margin-left: 18px; text-decoration: none; font-size: 14px; }
+    .nav a:hover { color: #fff !important; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 64px 24px; }
+    .hero { text-align: center; margin-bottom: 48px; }
+    .hero h1 { font-size: 48px; margin: 0 0 12px; color: #fff !important; }
+    .hero p { color: #9aa6b8 !important; font-size: 18px; margin: 0 auto 28px; max-width: 600px; }
+    .buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-blue {
+      background: #2563eb !important;
+      color: #fff !important;
+      padding: 14px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn-blue:hover { background: #1d4ed8 !important; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: #101622 !important;
+      border: 1px solid #243044;
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; color: #fff !important; font-size: 17px; }
+    .card p { margin: 0; color: #9aa6b8 !important; font-size: 14px; }
+    footer {
+      max-width: 1020px;
+      margin: 48px auto 0;
+      padding: 20px 24px 40px;
+      border-top: 1px solid #1f2937;
+      color: #9aa6b8 !important;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">Nick.ai</a>
+      <nav class="nav">
+        <a href="#download">Download</a>
+        <a href="#features">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="download">
+      <h1>Nick.ai</h1>
+      <p>AI coding assistant for writing, debugging, and shipping software faster.</p>
       <div class="buttons">
         <a class="btn-blue" href="https://github.com/Nattandar/Nick.ai/releases/download/v1.0/NICK_AI.exe">For Windows</a>
         <a class="btn-blue" href="https://github.com/Nattandar/Nick.ai/releases/download/v1.0/Nick.AI.apk">For Android</a>
