@@ -1,55 +1,80 @@
-<script>
-        const WORKER_URL = "https://nick-ai.berbear2017.workers.dev";
-        const chatEl = document.getElementById("chat");
-        const formEl = document.getElementById("chat-form");
-        const promptEl = document.getElementById("prompt");
-        const clearBtn = document.getElementById("clear-btn");
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nick.ai</title>
+  <style>
+    :root {
+      --bg: #07090d;
+      --text: #f3f6fb;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+    }
 
-        const history = [];
+    * { box-sizing: border-box; }
 
-        function addMsg(role, text) {
-            const div = document.createElement("div");
-            div.className = msg ${role};
-            div.textContent = text;
-            chatEl.appendChild(div);
-            chatEl.scrollTop = chatEl.scrollHeight;
-            return div;
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
 
-        // Приветствие после объявления chatEl и addMsg
-        addMsg("assistant", "Привет, напиши что хочешь");
+    .brand {
+      position: fixed;
+      top: 24px;
+      left: 28px;
+      font-size: 20px;
+      font-weight: 700;
+    }
 
-        clearBtn.addEventListener("click", () => {
-            history.length = 0;
-            chatEl.innerHTML = "";
-            addMsg("assistant", "Привет, напиши что хочешь");
-        });
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 120px 20px 64px;
+    }
 
-        formEl.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const text = promptEl.value.trim();
-            if (!text) return;
+    .download-box { text-align: center; }
 
-            promptEl.value = "";
-            addMsg("user", text);
-            history.push({ role: "user", content: text });
+    .download-box h1 {
+      margin: 0 0 28px;
+      font-size: clamp(32px, 5vw, 44px);
+    }
 
-            const pending = addMsg("assistant", "Думаю...");
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
 
-            try {
-                const res = await fetch(WORKER_URL, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ messages: history })
-                });
-                const data = await res.json().catch(() => ({}));
-                const reply = data.reply  data.response  data.message || Статус ${res.status};
-                pending.textContent = reply;
-                history.push({ role: "assistant", content: reply });
-            } catch (err) {
-                pending.textContent = "Ошибка запроса к воркеру: " + err.message;
-            }
-        });
-    </script>
+    .btn-blue {
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn-blue:hover { background: var(--blue-hover); }
+  </style>
+</head>
+<body>
+  <div class="brand">Nick.ai</div>
+
+  <main class="page">
+    <section class="download-box">
+      <h1>Download</h1>
+      <div class="buttons">
+        <a class="btn-blue" href="./NICK.AI.exe" download>For Windows</a>
+        <a class="btn-blue" href="./NICK.AI.apk" download>For Android</a>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
